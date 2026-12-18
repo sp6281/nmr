@@ -42,7 +42,7 @@ export default function App() {
             className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            SpectraLab NMR
+            nmr
           </a>
 
           {/* Zone 2: 4 clean single-line text nav links (desktop) */}
@@ -167,7 +167,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-8">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span>
-            SpectraLab NMR · Aligned with AQA (7405), OCR A (H432) & Edexcel (9CH0) A-Level Chemistry
+            nmr · Aligned with AQA (7405), OCR A (H432) & Edexcel (9CH0) A-Level Chemistry
           </span>
           <button
             type="button"

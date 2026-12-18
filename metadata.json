@@ -1,5 +1,5 @@
 {
-  "name": "SpectraLab NMR",
+  "name": "nmr",
   "description": "Interactive A-Level Chemistry guide, bond-to-peak visualizer, chemical shift predictor, and exam Q&A for 1H and 13C NMR spectroscopy.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
