@@ -186,7 +186,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
           </p>
 
           {/* Interactive Spectrum Toolbar */}
-          <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5 min-h-[34px]">
             <div className="flex flex-wrap items-center gap-2">
               {nucleus === '1H' && (
                 <>
@@ -266,8 +266,8 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
         </div>
 
         {/* Two-Column Split: Interactive Displayed Structure + Bond-to-Peak Inspector */}
-        <div className="grid grid-cols-1 xl:grid-cols-[1.25fr_1fr] gap-4 items-stretch">
-          <div className="flex flex-col">
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-4 items-stretch">
+          <div className="flex flex-col min-w-0 h-[290px] xl:h-[416px]">
             <MoleculeViewer
               molecule={molecule}
               nucleus={nucleus}
@@ -279,124 +279,129 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
             />
           </div>
 
-          {/* Bond-to-Peak Inspector Panel */}
+          {/* Bond-to-Peak Inspector Panel (fixed height & minmax(0) width prevents all hover layout shift / flicker) */}
           <div
-            className="bg-white border border-slate-200 rounded-lg p-4 flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-lg p-4 flex flex-col justify-between min-w-0 h-[416px] overflow-hidden"
             data-testid="peak-inspector"
           >
-            {activePeak ? (
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">
-                      Selected {nucleus === '1H' ? '¹H Proton' : '¹³C Carbon'} Environment
-                    </p>
-                    <h2 className="mt-0.5 text-lg font-bold text-slate-900 flex items-center gap-2">
-                      <span
-                        className="inline-flex items-center justify-center w-6 h-6 rounded text-xs font-bold text-white shrink-0"
-                        style={{ backgroundColor: activePeak.color }}
-                      >
-                        {activePeak.label}
-                      </span>
-                      <span>{activePeak.groupFormula}</span>
-                    </h2>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-xl font-mono font-semibold text-slate-900 tabular-nums">
-                      δ {nucleus === '1H' ? activePeak.chemicalShift.toFixed(2) : activePeak.chemicalShift}
+            <div className="flex-1 min-h-0 overflow-y-auto pr-1">
+              {activePeak ? (
+                <div className="space-y-2.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-medium text-slate-500">
+                        {hoveredPeakId && hoveredPeakId !== selectedPeakId
+                          ? 'Previewing'
+                          : 'Selected'}{' '}
+                        {nucleus === '1H' ? '¹H Proton' : '¹³C Carbon'} Environment
+                      </p>
+                      <h2 className="mt-0.5 text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span
+                          className="inline-flex items-center justify-center w-5 h-5 rounded text-xs font-bold text-white shrink-0"
+                          style={{ backgroundColor: activePeak.color }}
+                        >
+                          {activePeak.label}
+                        </span>
+                        <span className="truncate">{activePeak.groupFormula}</span>
+                      </h2>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-500">ppm</div>
-                  </div>
-                </div>
-
-                {/* Key Metrics Grid */}
-                <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 text-xs">
-                  <div>
-                    <div className="text-slate-500">Bond causing peak</div>
-                    <div className="mt-0.5 font-semibold text-slate-900">
-                      {activePeak.bondType}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-slate-500">Data Sheet range</div>
-                    <div className="mt-0.5 font-mono font-medium text-slate-900 tabular-nums">
-                      {activePeak.range[0]}–{activePeak.range[1]} ppm
+                    <div className="text-right shrink-0">
+                      <div className="text-lg font-mono font-semibold text-slate-900 tabular-nums leading-tight">
+                        δ {nucleus === '1H' ? activePeak.chemicalShift.toFixed(2) : activePeak.chemicalShift}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-500">ppm</div>
                     </div>
                   </div>
 
-                  {'splitting' in activePeak ? (
-                    <>
-                      <div>
-                        <div className="text-slate-500">Integration / Protons</div>
-                        <div className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
-                          {activePeak.integration}H equivalent
-                        </div>
+                  {/* Key Metrics Grid */}
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-2.5 border-t border-slate-100 text-xs">
+                    <div>
+                      <div className="text-[11px] text-slate-500">Bond causing peak</div>
+                      <div className="mt-0.5 font-semibold text-slate-900">
+                        {activePeak.bondType}
                       </div>
-                      <div>
-                        <div className="text-slate-500">Splitting (n + 1 rule)</div>
-                        <div className="mt-0.5 font-semibold text-slate-900">
-                          {activePeak.splitting}{' '}
-                          <span className="font-mono font-normal text-slate-500">
-                            (n = {activePeak.adjacentProtons})
-                          </span>
-                        </div>
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-slate-500">Data Sheet range</div>
+                      <div className="mt-0.5 font-mono font-medium text-slate-900 tabular-nums">
+                        {activePeak.range[0]}–{activePeak.range[1]} ppm
                       </div>
-                      {activePeak.pascalRatio.length > 1 && (
-                        <div className="col-span-2">
-                          <div className="text-slate-500">Pascal intensity ratio</div>
-                          <div className="mt-0.5 font-mono text-slate-800 tabular-nums">
-                            {activePeak.pascalRatio.join(' : ')}
+                    </div>
+
+                    {'splitting' in activePeak ? (
+                      <>
+                        <div>
+                          <div className="text-[11px] text-slate-500">Integration / Protons</div>
+                          <div className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
+                            {activePeak.integration}H equivalent
                           </div>
                         </div>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <div>
-                        <div className="text-slate-500">Equivalent carbons</div>
-                        <div className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
-                          {activePeak.carbonCount}C in environment
+                        <div>
+                          <div className="text-[11px] text-slate-500">Splitting (n + 1 rule)</div>
+                          <div className="mt-0.5 font-semibold text-slate-900">
+                            {activePeak.splitting}{' '}
+                            <span className="font-mono font-normal text-slate-500">
+                              (n = {activePeak.adjacentProtons})
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                      <div>
-                        <div className="text-slate-500">Peak multiplicity</div>
-                        <div className="mt-0.5 font-semibold text-slate-900">
-                          Singlet (proton-decoupled)
+                        {activePeak.pascalRatio.length > 1 && (
+                          <div className="col-span-2 flex items-baseline justify-between gap-2">
+                            <span className="text-[11px] text-slate-500">Pascal intensity ratio</span>
+                            <span className="font-mono font-medium text-slate-800 tabular-nums">
+                              {activePeak.pascalRatio.join(' : ')}
+                            </span>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <div>
+                          <div className="text-[11px] text-slate-500">Equivalent carbons</div>
+                          <div className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
+                            {activePeak.carbonCount}C in environment
+                          </div>
                         </div>
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-slate-100">
-                  <div className="text-xs font-medium text-slate-500 mb-1">
-                    Why this bond produces this peak
+                        <div>
+                          <div className="text-[11px] text-slate-500">Peak multiplicity</div>
+                          <div className="mt-0.5 font-semibold text-slate-900">
+                            Singlet (proton-decoupled)
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    {activePeak.explanation}
-                  </p>
+
+                  <div className="pt-2.5 border-t border-slate-100">
+                    <div className="text-[11px] font-medium text-slate-500 mb-1">
+                      Why this bond produces this peak
+                    </div>
+                    <p className="text-xs text-slate-700 leading-relaxed">
+                      {activePeak.explanation}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <h2 className="text-base font-semibold text-slate-900">
-                  Inspect Bonds & Peaks
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  Click any peak on the spectrum below—or click an atom or bond on the displayed formula—to see exactly which bonds cause that signal, its chemical shift range, and its splitting rule.
-                </p>
-                <div className="pt-3 border-t border-slate-100">
-                  <div className="text-xs font-medium text-slate-500">Symmetry Note</div>
-                  <p className="mt-1 text-xs text-slate-700 leading-relaxed">
-                    {molecule.symmetryNote}
+              ) : (
+                <div className="space-y-3">
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Inspect Bonds & Peaks
+                  </h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Hover or click any peak on the spectrum below—or any atom or bond on the displayed formula—to see exactly which bonds cause that signal, its chemical shift range, and its splitting rule.
                   </p>
+                  <div className="pt-3 border-t border-slate-100">
+                    <div className="text-xs font-medium text-slate-500">Symmetry Note</div>
+                    <p className="mt-1 text-xs text-slate-700 leading-relaxed">
+                      {molecule.symmetryNote}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             {/* Quick Environment Selector Buttons */}
-            <div className="mt-4 pt-3 border-t border-slate-100">
-              <div className="text-[11px] font-medium text-slate-500 mb-2">
+            <div className="mt-3 pt-2.5 border-t border-slate-100 shrink-0">
+              <div className="text-[11px] font-medium text-slate-500 mb-1.5">
                 Jump to environment
               </div>
               <div className="flex flex-wrap gap-1.5">

@@ -251,7 +251,7 @@ export const SpectrumChart: React.FC<SpectrumChartProps> = ({
           {nucleus === '1H' ? '¹H NMR (CDCl₃)' : '¹³C NMR (Proton-decoupled)'}
         </span>
         <span className="text-slate-300">|</span>
-        <span className="min-w-[82px] text-right font-medium text-slate-800">
+        <span className="min-w-[92px] text-right font-medium text-slate-800 whitespace-nowrap">
           {cursorPpm !== null
             ? `δ ${nucleus === '13C' ? cursorPpm.toFixed(0) : cursorPpm.toFixed(2)} ppm`
             : 'δ — ppm'}
@@ -442,10 +442,11 @@ export const SpectrumChart: React.FC<SpectrumChartProps> = ({
                   strokeWidth={isSelected ? 2.6 : 1.9}
                   strokeDasharray={isVanished ? '4 3' : undefined}
                   strokeLinejoin="round"
+                  pointerEvents="none"
                 />
 
                 {/* Label & integration callout above peak */}
-                <g transform={`translate(${centerX}, ${labelBaseY})`}>
+                <g transform={`translate(${centerX}, ${labelBaseY})`} pointerEvents="none">
                   {isVanished ? (
                     <text
                       textAnchor="middle"
@@ -528,8 +529,15 @@ export const SpectrumChart: React.FC<SpectrumChartProps> = ({
                   stroke={peak.color}
                   strokeWidth={isSelected ? 3.2 : 2.2}
                   strokeLinecap="round"
+                  pointerEvents="none"
                 />
-                <circle cx={x} cy={topY} r={isSelected ? 4 : 2.5} fill={peak.color} />
+                <circle
+                  cx={x}
+                  cy={topY}
+                  r={isSelected ? 4 : 2.5}
+                  fill={peak.color}
+                  pointerEvents="none"
+                />
                 <text
                   x={x}
                   y={topY - 14}
@@ -538,6 +546,7 @@ export const SpectrumChart: React.FC<SpectrumChartProps> = ({
                   fontWeight={700}
                   fill={peak.color}
                   fontFamily="Plus Jakarta Sans, sans-serif"
+                  pointerEvents="none"
                 >
                   {peak.label}
                 </text>
@@ -548,6 +557,7 @@ export const SpectrumChart: React.FC<SpectrumChartProps> = ({
                   fontSize={9.5}
                   fill="#475569"
                   fontFamily="IBM Plex Mono, monospace"
+                  pointerEvents="none"
                 >
                   {peak.chemicalShift}
                 </text>

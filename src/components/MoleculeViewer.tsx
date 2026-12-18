@@ -250,21 +250,22 @@ export const MoleculeViewer: React.FC<MoleculeViewerProps> = ({
             strokeWidth={11}
             strokeOpacity={0.18}
             strokeLinecap="round"
+            pointerEvents="none"
           />
         )}
         {/* Wide invisible hit target for effortless clicking */}
         <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth={18} />
-        {drawLines()}
+        <g pointerEvents="none">{drawLines()}</g>
       </g>
     );
   };
 
   return (
-    <div className="relative flex flex-col w-full h-full">
-      <div className="relative flex-1 flex items-center justify-center bg-white rounded-lg border border-slate-200 overflow-hidden min-h-[205px]">
+    <div className="flex flex-col w-full h-full bg-white rounded-lg border border-slate-200 overflow-hidden">
+      <div className="relative flex-1 min-h-[210px] flex items-center justify-center overflow-hidden p-2">
         <svg
           viewBox={`0 0 ${molecule.viewBox.width} ${molecule.viewBox.height}`}
-          className="w-full h-full max-h-[242px] select-none"
+          className="w-full h-full max-h-[310px] select-none"
           role="img"
           aria-label={`Interactive displayed structural formula of ${molecule.name}`}
           data-testid="molecule-svg"
@@ -298,6 +299,7 @@ export const MoleculeViewer: React.FC<MoleculeViewerProps> = ({
               stroke="#94A3B8"
               strokeWidth={1.75}
               strokeDasharray="4 3"
+              pointerEvents="none"
             />
           )}
 
@@ -353,6 +355,7 @@ export const MoleculeViewer: React.FC<MoleculeViewerProps> = ({
                     r={radius + 5}
                     fill={envPeak.color}
                     fillOpacity={0.18}
+                    pointerEvents="none"
                   />
                 )}
                 <circle
@@ -369,13 +372,17 @@ export const MoleculeViewer: React.FC<MoleculeViewerProps> = ({
                   fontSize={atom.element === 'Cl' || atom.element === 'Br' ? 12 : 13.5}
                   fontWeight={isHighlighted || atom.element !== 'H' ? 700 : 600}
                   fontFamily="IBM Plex Mono, monospace"
+                  pointerEvents="none"
                 >
                   {isExchangedD ? 'D' : atom.element}
                 </text>
 
                 {/* Small environment letter badge next to relevant atoms */}
                 {showEnvBadges && envPeak && !isExchangedD && (
-                  <g transform={`translate(${radius * 0.82}, ${-radius * 0.82})`}>
+                  <g
+                    transform={`translate(${radius * 0.82}, ${-radius * 0.82})`}
+                    pointerEvents="none"
+                  >
                     <circle
                       r={6.5}
                       fill={envPeak.color}
@@ -398,17 +405,23 @@ export const MoleculeViewer: React.FC<MoleculeViewerProps> = ({
             );
           })}
         </svg>
+      </div>
 
-        {/* Bottom inline legend inside SVG stage */}
-        <div className="absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pointer-events-none">
-          <span>Click any atom or bond to highlight its peak</span>
-          {activePeak && (
-            <span className="font-mono text-slate-700 bg-white/95 px-2 py-0.5 rounded border border-slate-200">
+      {/* Fixed-height single-line legend footer — never wraps or shifts layout */}
+      <div className="h-9 px-3 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between gap-3 text-[11px] text-slate-500 shrink-0 min-w-0">
+        <span className="truncate min-w-0">
+          {activePeak ? (
+            <span className="font-mono text-slate-700">
               Env {activePeak.label}: {activePeak.bondType}
               {activeDeshieldSet.size > 0 ? ' · Dashed amber = deshielding bond' : ''}
             </span>
+          ) : (
+            'Hover or click any atom or bond to highlight its peak'
           )}
-        </div>
+        </span>
+        <span className="text-[10px] font-mono text-slate-400 shrink-0 whitespace-nowrap">
+          {nucleus === '1H' ? '¹H environments' : '¹³C environments'}
+        </span>
       </div>
     </div>
   );

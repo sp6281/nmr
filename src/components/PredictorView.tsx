@@ -397,18 +397,20 @@ export const PredictorView: React.FC<PredictorViewProps> = ({ examBoard }) => {
               />
 
               {/* Auto-Laid-Out Structure + Predicted Peak Table */}
-              <div className="grid grid-cols-1 xl:grid-cols-[1fr_1.35fr] gap-5 items-stretch">
-                <MoleculeViewer
-                  molecule={prediction.molecule}
-                  nucleus={predNucleus}
-                  selectedPeakId={predSelectedPeakId}
-                  hoveredPeakId={predHoveredPeakId}
-                  onSelectPeak={setPredSelectedPeakId}
-                  onHoverPeak={setPredHoveredPeakId}
-                  d2oShake={predD2o}
-                />
+              <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-5 items-stretch">
+                <div className="h-[290px] xl:h-auto xl:min-h-[300px] min-w-0 flex flex-col">
+                  <MoleculeViewer
+                    molecule={prediction.molecule}
+                    nucleus={predNucleus}
+                    selectedPeakId={predSelectedPeakId}
+                    hoveredPeakId={predHoveredPeakId}
+                    onSelectPeak={setPredSelectedPeakId}
+                    onHoverPeak={setPredHoveredPeakId}
+                    d2oShake={predD2o}
+                  />
+                </div>
 
-                <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                <div className="bg-white border border-slate-200 rounded-lg overflow-hidden min-w-0">
                   <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
                     <h3 className="text-sm font-semibold text-slate-900">
                       Predicted {predNucleus === '1H' ? '¹H' : '¹³C'} Environments
@@ -580,17 +582,19 @@ export const PredictorView: React.FC<PredictorViewProps> = ({ examBoard }) => {
           </div>
 
           {/* Molecule with Target Environment Highlighted + Prediction Controls */}
-          <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_1fr] gap-5 items-stretch">
-            <MoleculeViewer
-              molecule={challengeMol}
-              nucleus={challengeNucleus}
-              selectedPeakId={targetPeak.id}
-              hoveredPeakId={null}
-              onSelectPeak={() => {}}
-              onHoverPeak={() => {}}
-            />
+          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-5 items-stretch">
+            <div className="h-[290px] xl:h-auto xl:min-h-[320px] min-w-0 flex flex-col">
+              <MoleculeViewer
+                molecule={challengeMol}
+                nucleus={challengeNucleus}
+                selectedPeakId={targetPeak.id}
+                hoveredPeakId={null}
+                onSelectPeak={() => {}}
+                onHoverPeak={() => {}}
+              />
+            </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between space-y-4">
+            <div className="bg-white border border-slate-200 rounded-lg p-5 flex flex-col justify-between space-y-4 min-w-0">
               <div className="space-y-3">
                 <h2 className="text-base font-bold text-slate-900">
                   Predict Peak {targetPeak.label} in {challengeMol.name}
